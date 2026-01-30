@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দাখিল ২০২৬ স্টুডেন্ট ডিরেক্টরি</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Hind Siliguri', sans-serif; background: #0a0e27; color: #e8eaf6; min-height: 100vh; transition: background 0.4s, color 0.4s; }
+        body.light-mode { background: #f5f7fa; color: #2c3e50; }
+        .bg-animation { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+        .particle { position: absolute; border-radius: 50%; background: #5c6bc0; opacity: 0.3; animation: float 15s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0) translateX(0); } 25% { transform: translateY(-50px) translateX(30px); } 50% { transform: translateY(-100px) translateX(-30px); } 75% { transform: translateY(-50px) translateX(30px); } }
+        .container { position: relative; z-index: 1; }
+        header { text-align: center; padding: 30px 20px; background: rgba(26, 31, 58, 0.9); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); position: relative; }
+        body.light-mode header { background: rgba(255, 255, 255, 0.9); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+        header h1 { font-size: 2rem; background: linear-gradient(135deg, #5c6bc0, #7986cb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+        header h2 { font-size: 1rem; color: #9fa8da; }
+        body.light-mode header h2 { color: #546e7a; }
+        .header-logo { display: flex; justify-content: center; margin-bottom: 15px; }
+        .logo-icon { width: 100px; height: 100px; background: linear-gradient(135deg, #7986cb, #5c6bc0); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 40px rgba(92, 107, 192, 0.6); animation: logoFloat 3s ease-in-out infinite; position: relative; }
+        .logo-icon::before { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3)); top: 0; left: 0; }
+        .logo-icon i { font-size: 3rem; color: white; z-index: 1; animation: iconPulse 2s ease-in-out infinite; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); }
+        @keyframes logoFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+        @keyframes iconPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        body.light-mode .logo-icon { background: linear-gradient(135deg, #5c6bc0, #7986cb); box-shadow: 0 8px 24px rgba(92, 107, 192, 0.3); }
+        .theme-toggle { position: absolute; top: 20px; right: 20px; width: 60px; height: 30px; background: rgba(0, 0, 0, 0.3); border-radius: 30px; cursor: pointer; transition: background 0.3s; }
+        body.light-mode .theme-toggle { background: rgba(0, 0, 0, 0.1); }
+        .theme-toggle-ball { position: absolute; top: 3px; left: 4px; width: 24px; height: 24px; background: #5c6bc0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: left 0.3s; box-shadow: 0 2px 8px rgba(92, 107, 192, 0.5); }
+        body.light-mode .theme-toggle-ball { left: 32px; }
+        .search-container { max-width: 600px; margin: 30px auto; padding: 0 20px; position: relative; }
+        .search-icon { position: absolute; left: 45px; top: 50%; transform: translateY(-50%); color: #5c6bc0; font-size: 1.2rem; z-index: 2; }
+        #searchBar { width: 100%; padding: 18px 25px 18px 55px; border: none; outline: none; border-radius: 50px; background: rgba(26, 31, 58, 0.8); color: #e8eaf6; font-size: 1rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); transition: all 0.3s; }
+        body.light-mode #searchBar { background: white; color: #2c3e50; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); }
+        #searchBar:focus { box-shadow: 0 8px 32px rgba(92, 107, 192, 0.4); transform: translateY(-2px); }
+        #searchBar::placeholder { color: #9fa8da; }
+        body.light-mode #searchBar::placeholder { color: #546e7a; }
+        .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .student-card { background: linear-gradient(145deg, #1e2442, #151a33); border-radius: 20px; padding: 20px; cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); min-height: 280px; display: flex; flex-direction: column; }
+        body.light-mode .student-card { background: linear-gradient(145deg, #ffffff, #e6e9f0); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .student-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(92, 107, 192, 0.2), transparent); opacity: 0; transition: opacity 0.3s; border-radius: 20px; }
+        .student-card:hover::before { opacity: 1; }
+        .student-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(92, 107, 192, 0.3); }
+        body.light-mode .student-card:hover { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(92, 107, 192, 0.2); }
+        .student-photo-wrapper { width: 120px; height: 120px; margin: 0 auto 15px; position: relative; flex-shrink: 0; }
+        .student-photo { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #5c6bc0; box-shadow: 0 8px 24px rgba(92, 107, 192, 0.4); transition: all 0.4s; background: #1e2442; }
+        body.light-mode .student-photo { background: #e6e9f0; }
+        .default-photo-icon { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(145deg, #5c6bc0, #3949ab); display: flex; align-items: center; justify-content: center; border: 4px solid #5c6bc0; box-shadow: 0 8px 24px rgba(92, 107, 192, 0.5); transition: all 0.4s; position: relative; transform-style: preserve-3d; perspective: 1000px; }
+        .default-photo-icon::before { content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2)); top: 0; left: 0; transform: translateZ(10px); }
+        .default-photo-icon::after { content: ''; position: absolute; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent); top: 10%; left: 10%; transform: translateZ(15px); }
+        .default-photo-icon i { font-size: 3.5rem; color: white; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); transform: translateZ(20px); animation: iconFloat 3s ease-in-out infinite; }
+        @keyframes iconFloat { 0%, 100% { transform: translateZ(20px) translateY(0); } 50% { transform: translateZ(25px) translateY(-5px); } }
+        body.light-mode .default-photo-icon { background: linear-gradient(145deg, #5c6bc0, #7986cb); }
+        .student-card:hover .student-photo { transform: scale(1.1); box-shadow: 0 12px 36px rgba(92, 107, 192, 0.6); }
+        .student-card:hover .default-photo-icon { transform: scale(1.1) rotateY(15deg) rotateX(5deg); box-shadow: 0 12px 36px rgba(92, 107, 192, 0.7); }
+        .student-card:hover .default-photo-icon i { animation: iconHover 0.6s ease-in-out; }
+        @keyframes iconHover { 0%, 100% { transform: translateZ(20px) translateY(0) rotateY(0deg); } 50% { transform: translateZ(30px) translateY(-8px) rotateY(10deg); } }
+        .student-info-basic { text-align: center; margin-bottom: 15px; flex-shrink: 0; }
+        .student-info-basic h3 { font-size: 1.3rem; color: #e8eaf6; margin-bottom: 8px; }
+        body.light-mode .student-info-basic h3 { color: #2c3e50; }
+        .roll-badge { display: inline-block; padding: 5px 15px; background: #5c6bc0; color: white; border-radius: 20px; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(92, 107, 192, 0.3); }
+        .details { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.5s ease; }
+        .student-card.expanded .details { max-height: 1000px; opacity: 1; margin-top: 20px; padding-top: 15px; border-top: 2px solid rgba(92, 107, 192, 0.3); }
+        .detail-item { display: flex; align-items: center; margin-bottom: 12px; padding: 12px 15px; background: rgba(92, 107, 192, 0.1); border-radius: 12px; transition: all 0.3s; text-decoration: none; color: inherit; position: relative; z-index: 2; }
+        body.light-mode .detail-item { color: #2c3e50; background: rgba(92, 107, 192, 0.08); }
+        .detail-item:hover { background: rgba(92, 107, 192, 0.2); transform: translateX(5px); }
+        .detail-item.clickable { cursor: pointer; }
+        .detail-item .icon-wrapper { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-right: 12px; flex-shrink: 0; }
+        .detail-item.guardian .icon-wrapper { background: linear-gradient(135deg, #7c4dff, #651fff); box-shadow: 0 4px 12px rgba(124, 77, 255, 0.3); }
+        .detail-item.guardian i { color: white; font-size: 1.1rem; }
+        .detail-item.phone1 .icon-wrapper { background: linear-gradient(135deg, #2196f3, #1976d2); box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3); }
+        .detail-item.phone1 i { color: white; font-size: 1.1rem; }
+        .detail-item.phone2 .icon-wrapper { background: linear-gradient(135deg, #00bcd4, #0097a7); box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3); }
+        .detail-item.phone2 i { color: white; font-size: 1.1rem; }
+        .detail-item.location .icon-wrapper { background: linear-gradient(135deg, #ff9800, #f57c00); box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3); }
+        .detail-item.location i { color: white; font-size: 1.1rem; }
+        .detail-item.section .icon-wrapper { background: linear-gradient(135deg, #5c6bc0, #3949ab); box-shadow: 0 4px 12px rgba(92, 107, 192, 0.3); }
+        .detail-item.section i { color: white; font-size: 1.1rem; }
+        .detail-item.nsid .icon-wrapper { background: linear-gradient(135deg, #00acc1, #00838f); box-shadow: 0 4px 12px rgba(0, 172, 193, 0.3); }
+        .detail-item.nsid i { color: white; font-size: 1.1rem; }
+        .detail-item .detail-content { flex: 1; display: flex; flex-direction: column; }
+        .label { font-weight: 600; font-size: 0.85rem; color: #9fa8da; margin-bottom: 2px; }
+        body.light-mode .label { color: #546e7a; }
+        .value { font-size: 0.95rem; color: #e8eaf6; }
+        body.light-mode .value { color: #2c3e50; }
+        .loader { grid-column: 1 / -1; text-align: center; padding: 60px; font-size: 1.2rem; color: #9fa8da; }
+        body.light-mode .loader { color: #546e7a; }
+        .loader-spinner { width: 50px; height: 50px; margin: 20px auto; border: 4px solid rgba(92, 107, 192, 0.3); border-top-color: #5c6bc0; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .error { color: #ff6b6b; }
+        @media (max-width: 768px) { header h1 { font-size: 1.5rem; } .student-grid { grid-template-columns: 1fr; padding: 15px; } .theme-toggle { top: 10px; right: 10px; width: 50px; height: 25px; } .theme-toggle-ball { width: 20px; height: 20px; font-size: 10px; } body.light-mode .theme-toggle-ball { left: 26px; } }
+    </style>
+</head>
+<body>
+    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="container">
+        <header>
+            <div class="theme-toggle" id="themeToggle"><div class="theme-toggle-ball" id="toggleBall">🌙</div></div>
+            <div class="header-logo"><div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div></div>
+            <h1>ঝালকাঠি এন এস কামিল মাদরাসা</h1>
+            <h2>দাখিল পরীক্ষার্থী ২০২৬</h2>
+        </header>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchBar" placeholder="নাম বা রোল দিয়ে খুঁজুন...">
+        </div>
+        <div class="student-grid" id="studentGrid"><div class="loader"><div>তথ্য লোড হচ্ছে...</div><div class="loader-spinner"></div></div></div>
+    </div>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        const firebaseConfig = { apiKey: "AIzaSyDHCYUjJEEaZnrvqPRwQTugRuKrTRWXNKE", authDomain: "dakhil-exam-2026.firebaseapp.com", databaseURL: "https://dakhil-exam-2026-default-rtdb.firebaseio.com", projectId: "dakhil-exam-2026", storageBucket: "dakhil-exam-2026.firebasestorage.app", messagingSenderId: "406254890925", appId: "1:406254890925:web:88df00eae47925e9af8dfd" };
+        let studentsData = [];
+        const themeToggle = document.getElementById('themeToggle'), toggleBall = document.getElementById('toggleBall'), body = document.body, savedTheme = window.localStorage ? localStorage.getItem('student-viewer-theme') : null;
+        if (savedTheme === 'light') { body.classList.add('light-mode'); toggleBall.textContent = '☀️'; }
+        themeToggle.addEventListener('click', function() { body.classList.toggle('light-mode'); if (body.classList.contains('light-mode')) { toggleBall.textContent = '☀️'; if (window.localStorage) localStorage.setItem('student-viewer-theme', 'light'); } else { toggleBall.textContent = '🌙'; if (window.localStorage) localStorage.setItem('student-viewer-theme', 'dark'); } });
+        function createParticles() { const bgAnimation = document.getElementById('bgAnimation'), particleCount = window.innerWidth < 768 ? 8 : 15; for (let i = 0; i < particleCount; i++) { const particle = document.createElement('div'); particle.className = 'particle'; const size = Math.random() * 60 + 20; particle.style.width = size + 'px'; particle.style.height = size + 'px'; particle.style.left = Math.random() * 100 + '%'; particle.style.top = Math.random() * 100 + '%'; particle.style.animationDelay = Math.random() * 15 + 's'; particle.style.animationDuration = (Math.random() * 10 + 10) + 's'; bgAnimation.appendChild(particle); } }
+        createParticles();
+        function callNumber(n) { window.location.href = `tel:${n}`; }
+        window.callNumber = callNumber;
+        try { const app = initializeApp(firebaseConfig), db = getDatabase(app); fetchStudents(db); } catch (error) { console.error("Firebase error:", error); document.getElementById('studentGrid').innerHTML = `<div class="loader error"><p>🔧 Firebase কনফিগারেশন সমস্যা!</p><p style="font-size: 0.9rem; margin-top: 10px;">${error.message}</p></div>`; }
+        function fetchStudents(db) { const studentsRef = ref(db, 'students'); onValue(studentsRef, (snapshot) => { const data = snapshot.val(); if (data) { studentsData = Object.values(data).filter(s => s !== null); if (studentsData.length > 0) { renderStudents(studentsData); } else { document.getElementById('studentGrid').innerHTML = `<div class="loader">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>`; } } else { document.getElementById('studentGrid').innerHTML = `<div class="loader">ডাটাবেসে কোনো তথ্য নেই।</div>`; } }, (error) => { console.error("Database error:", error); document.getElementById('studentGrid').innerHTML = `<div class="loader error"><p>❌ ডাটাবেস কানেকশন এরর!</p><p style="font-size: 0.9rem; margin-top: 10px;">${error.message}</p></div>`; }); }
+        function normalizeText(text) { if (!text) return ''; return text.toString().toLowerCase().trim().replace(/\s+/g, ' '); }
+        function renderStudents(students) { const grid = document.getElementById('studentGrid'); grid.innerHTML = ""; students.forEach((s) => { const card = document.createElement('div'); card.className = 'student-card'; const photoUrl = s.img || s.photo || s.image || s.photoUrl || '', name = s.name || s.studentName || 'নাম নেই', roll = s.roll || s.rollNo || '-', sec = s.sec || s.section || '-', nsid = s.nsid || s.nsId || '-', father = s.father || s.fatherName || s.dad || s.guardian || '', p1 = s.p1 || s.phone1 || s.mobile1 || s.phone || s.mobile || '', p2 = s.p2 || s.phone2 || s.mobile2 || '', addr = s.addr || s.address || s.location || s.village || s.thana || s.dist || s.district || s.upazilaDistrict || s.Address || s.Addr || '', hasValidPhoto = photoUrl && photoUrl.trim() !== ''; card.innerHTML = `<div class="student-photo-wrapper">${hasValidPhoto ? `<img src="${photoUrl}" class="student-photo" alt="${name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onload="this.style.display='block'; this.nextElementSibling.style.display='none';">` : ''}<div class="default-photo-icon" style="display: ${hasValidPhoto ? 'none' : 'flex'};"><i class="fa-solid fa-graduation-cap"></i></div></div><div class="student-info-basic"><h3>${name}</h3><span class="roll-badge">🎓 রোল: ${roll}</span></div><div class="details"><div class="detail-item section"><div class="icon-wrapper"><i class="fa-solid fa-layer-group"></i></div><div class="detail-content"><span class="label">শাখা</span><span class="value">${sec}</span></div></div><div class="detail-item nsid"><div class="icon-wrapper"><i class="fa-solid fa-id-card"></i></div><div class="detail-content"><span class="label">NS ID</span><span class="value">${nsid}</span></div></div>${father && father !== '-' && father !== '' ? `<div class="detail-item guardian"><div class="icon-wrapper"><i class="fa-solid fa-user"></i></div><div class="detail-content"><span class="label">পিতা</span><span class="value">${father}</span></div></div>` : ''}${p1 && p1 !== '-' && p1 !== '' ? `<div class="detail-item phone1 clickable" onclick="event.stopPropagation(); callNumber('${p1}')"><div class="icon-wrapper"><i class="fa-solid fa-phone"></i></div><div class="detail-content"><span class="label">মোবাইল ১</span><span class="value">${p1}</span></div></div>` : ''}${p2 && p2 !== '-' && p2 !== '' ? `<div class="detail-item phone2 clickable" onclick="event.stopPropagation(); callNumber('${p2}')"><div class="icon-wrapper"><i class="fa-solid fa-phone-flip"></i></div><div class="detail-content"><span class="label">মোবাইল ২</span><span class="value">${p2}</span></div></div>` : ''}${addr && addr.trim() !== '' && addr !== '-' && addr !== 'null' && addr !== 'undefined' ? `<div class="detail-item location"><div class="icon-wrapper"><i class="fa-solid fa-location-dot"></i></div><div class="detail-content"><span class="label">ঠিকানা</span><span class="value">${addr}</span></div></div>` : ''}</div>`; grid.appendChild(card); }); }
+        const searchBar = document.getElementById('searchBar');
+        searchBar.addEventListener('input', function(e) { const val = normalizeText(e.target.value); const filtered = studentsData.filter(s => normalizeText(s.name).includes(val) || normalizeText(s.studentName).includes(val) || normalizeText(s.roll).includes(val) || normalizeText(s.rollNo).includes(val)); renderStudents(filtered); });
+        let expandedCard = null;
+        document.addEventListener('click', function(e) { const card = e.target.closest('.student-card'); if (card && !e.target.closest('.clickable')) { if (card.classList.contains('expanded')) { card.classList.remove('expanded'); expandedCard = null; if (window.history.state && window.history.state.cardExpanded) { window.history.back(); } } else { if (expandedCard) { expandedCard.classList.remove('expanded'); } card.classList.add('expanded'); expandedCard = card; window.history.pushState({ cardExpanded: true }, ''); } } });
+        window.addEventListener('popstate', function(e) { if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; } });
+    </script>
+</body>
+</html>
